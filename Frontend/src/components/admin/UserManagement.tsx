@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react";
-import { fetchWithAuth } from "@/lib/api";
+import { API_URL, fetchWithAuth } from "@/lib/api";
 import { COLLEGES } from "@/pages/Auth";
 import {
   Card,
@@ -1834,7 +1834,7 @@ export function UserManagement({
                                 <a 
                                   href={performanceData.resume_url.startsWith('http') 
                                     ? performanceData.resume_url 
-                                    : `${(import.meta.env.VITE_API_URL || 'http://localhost:5001/api').replace(/\/api$/, '')}${performanceData.resume_url.startsWith('/') ? '' : '/'}${performanceData.resume_url}`
+                                    : `${API_URL.replace(/\/api$/, '')}${performanceData.resume_url.startsWith('/') ? '' : '/'}${performanceData.resume_url}`
                                   } 
                                   target="_blank" 
                                   rel="noreferrer" 

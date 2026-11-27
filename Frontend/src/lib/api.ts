@@ -1,13 +1,22 @@
+const DEFAULT_PROD_API_URL = "https://aotms-lms-elc8.onrender.com/api";
+
 const getBaseApiUrl = (): string => {
-  let envUrl = import.meta.env.VITE_API_URL;
-  if (!envUrl || envUrl.includes("onrender.com")) {
-    return "/api";
+  const envUrl = (import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "");
+
+  // Ignore empty or decommissioned backend hosts; use Vite proxy in dev and Render in prod
+  if (
+    !envUrl ||
+    envUrl.includes("187.53.134.243") ||
+    envUrl.includes("aotms-lms-dm0s.onrender.com")
+  ) {
+    return import.meta.env.DEV ? "/api" : DEFAULT_PROD_API_URL;
   }
-  let trimmed = envUrl.trim().replace(/\/+$/, "");
-  if (trimmed.includes("187.53.134.243") || !trimmed.startsWith("http")) {
-    return "/api";
+
+  if (!envUrl.startsWith("http")) {
+    return import.meta.env.DEV ? "/api" : DEFAULT_PROD_API_URL;
   }
-  return trimmed.endsWith("/api") ? trimmed : `${trimmed}/api`;
+
+  return envUrl.endsWith("/api") ? envUrl : `${envUrl}/api`;
 };
 
 export const API_URL = getBaseApiUrl();

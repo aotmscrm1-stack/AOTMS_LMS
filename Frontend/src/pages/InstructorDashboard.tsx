@@ -43,7 +43,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { motion, AnimatePresence } from "framer-motion";
-import { fetchWithAuth } from "@/lib/api";
+import { API_URL, fetchWithAuth } from "@/lib/api";
 import {
   Bell,
   Sparkles,
@@ -766,7 +766,7 @@ export default function InstructorDashboard() {
               <div className="bg-slate-900 h-24 relative">
                 <div className="absolute -bottom-8 left-8">
                   <Avatar className="h-20 w-20 border-4 border-white shadow-xl">
-                    <AvatarImage src={selectedStudentPulse.avatarUrl ? (selectedStudentPulse.avatarUrl.startsWith('http') ? selectedStudentPulse.avatarUrl : `${import.meta.env.VITE_API_URL || '/api'}/s3/public/${selectedStudentPulse.avatarUrl}`) : `https://api.dicebear.com/9.x/avataaars/svg?seed=${selectedStudentPulse.userId}`} />
+                    <AvatarImage src={selectedStudentPulse.avatarUrl ? (selectedStudentPulse.avatarUrl.startsWith('http') ? selectedStudentPulse.avatarUrl : `${API_URL}/s3/public/${selectedStudentPulse.avatarUrl}`) : `https://api.dicebear.com/9.x/avataaars/svg?seed=${selectedStudentPulse.userId}`} />
                     <AvatarFallback className="bg-primary/10 text-primary text-xl font-black">
                       {selectedStudentPulse.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}
                     </AvatarFallback>

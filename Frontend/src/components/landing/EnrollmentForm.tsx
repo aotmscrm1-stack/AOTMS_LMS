@@ -15,6 +15,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { toast } from "@/hooks/use-toast";
+import { API_URL } from "@/lib/api";
 
 const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -40,7 +41,7 @@ const EnrollmentForm = () => {
 
   const onSubmit = async (data: FormData) => {
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001'}/api/public/enroll`, {
+      const response = await fetch(`${API_URL}/public/enroll`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

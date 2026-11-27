@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { 
-  Zap, 
-  Mail, 
-  Phone, 
-  BookOpen, 
-  Calendar, 
+import {
+  Zap,
+  Mail,
+  Phone,
+  BookOpen,
+  Calendar,
   Search,
   RefreshCw,
   MoreVertical,
@@ -17,15 +17,16 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuLabel, 
-  DropdownMenuSeparator, 
-  DropdownMenuTrigger 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
+import { API_URL } from "@/lib/api";
 
 interface Lead {
   id: string;
@@ -45,7 +46,7 @@ export function LeadManagement() {
   const fetchLeads = async () => {
     setLoading(true);
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001'}/api/data/leads`, {
+      const response = await fetch(`${API_URL}/data/leads`, {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('access_token')}`
         }
@@ -67,7 +68,7 @@ export function LeadManagement() {
 
   const updateStatus = async (id: string, status: string) => {
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001'}/api/leads/${id}`, {
+      const response = await fetch(`${API_URL}/leads/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -84,7 +85,7 @@ export function LeadManagement() {
     }
   };
 
-  const filteredLeads = leads.filter(lead => 
+  const filteredLeads = leads.filter(lead =>
     lead.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     lead.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
     lead.phone.includes(searchTerm) ||
@@ -102,10 +103,10 @@ export function LeadManagement() {
           <p className="text-slate-500 text-xs sm:text-base">Manage inquiries from potential students</p>
         </div>
         <div className="flex items-center gap-3">
-          <Button 
-            variant="outline" 
-            size="sm" 
-            onClick={fetchLeads} 
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={fetchLeads}
             className="rounded-xl bg-white shadow-sm"
           >
             <RefreshCw className={`w-4 h-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
@@ -117,8 +118,8 @@ export function LeadManagement() {
       <div className="flex flex-col md:flex-row gap-4 items-center">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-          <Input 
-            placeholder="Search leads by name, email, or course..." 
+          <Input
+            placeholder="Search leads by name, email, or course..."
             className="pl-10 h-11 rounded-xl bg-white border-slate-200"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -183,9 +184,9 @@ export function LeadManagement() {
                       <td className="px-6 py-5">
                         <Badge className={`
                           rounded-full px-3 py-1 font-bold text-[10px] uppercase tracking-wider
-                          ${lead.status === 'new' ? 'bg-orange-500 text-white' : 
-                            lead.status === 'contacted' ? 'bg-blue-500 text-white' : 
-                            'bg-emerald-500 text-white'}
+                          ${lead.status === 'new' ? 'bg-orange-500 text-white' :
+                            lead.status === 'contacted' ? 'bg-blue-500 text-white' :
+                              'bg-emerald-500 text-white'}
                         `}>
                           {lead.status}
                         </Badge>
@@ -208,7 +209,7 @@ export function LeadManagement() {
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem className="rounded-xl px-3 h-10 font-bold text-rose-600 focus:bg-slate-900 focus:text-white transition-colors cursor-pointer">
-                               Archive Lead
+                              Archive Lead
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>

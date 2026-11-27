@@ -29,6 +29,7 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger, DropdownMenuLabel 
 } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
+import { API_URL } from '@/lib/api';
 import { 
   useInstructorAllStudents, 
   useInstructorStudentStats, 
@@ -183,7 +184,7 @@ function StudentRow({ student, onSendMessage, onViewDetails }: {
       <div className="col-span-12 lg:col-span-6 flex items-center gap-6">
         <div className="relative flex-shrink-0 group-hover:scale-105 transition-transform duration-500">
           <Avatar className="h-16 w-16 border-4 border-white shadow-2xl ring-1 ring-slate-100 rounded-2xl overflow-hidden">
-            <AvatarImage src={student.avatarUrl ? (student.avatarUrl.startsWith('http') ? student.avatarUrl : `${import.meta.env.VITE_API_URL || '/api'}/s3/public/${student.avatarUrl}`) : `https://api.dicebear.com/9.x/avataaars/svg?seed=${student.userId}`} />
+            <AvatarImage src={student.avatarUrl ? (student.avatarUrl.startsWith('http') ? student.avatarUrl : `${API_URL}/s3/public/${student.avatarUrl}`) : `https://api.dicebear.com/9.x/avataaars/svg?seed=${student.userId}`} />
             <AvatarFallback className="bg-slate-100 text-slate-900 text-xl font-black">
               {student.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
             </AvatarFallback>
@@ -858,7 +859,7 @@ export function InstructorStudentDashboard() {
               <div className="bg-slate-900 h-24 relative">
                 <div className="absolute -bottom-8 left-8">
                   <Avatar className="h-20 w-20 border-4 border-white shadow-xl">
-                    <AvatarImage src={selectedStudent.avatarUrl ? (selectedStudent.avatarUrl.startsWith('http') ? selectedStudent.avatarUrl : `${import.meta.env.VITE_API_URL || '/api'}/s3/public/${selectedStudent.avatarUrl}`) : `https://api.dicebear.com/9.x/avataaars/svg?seed=${selectedStudent.userId}`} />
+                    <AvatarImage src={selectedStudent.avatarUrl ? (selectedStudent.avatarUrl.startsWith('http') ? selectedStudent.avatarUrl : `${API_URL}/s3/public/${selectedStudent.avatarUrl}`) : `https://api.dicebear.com/9.x/avataaars/svg?seed=${selectedStudent.userId}`} />
                     <AvatarFallback className="bg-primary/10 text-primary text-xl font-black">
                       {selectedStudent.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}
                     </AvatarFallback>

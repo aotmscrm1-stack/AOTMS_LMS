@@ -1,14 +1,14 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { useAuth } from './useAuth';
+import { API_URL } from '@/lib/api';
 
 // Determine the base URL for the socket connection
 const getSocketUrl = () => {
-  const apiUrl = (import.meta.env.VITE_API_URL || '').trim();
-  if (!apiUrl || apiUrl.includes("onrender.com") || apiUrl.startsWith('/') || apiUrl.includes("187.53.134.243")) {
-    return typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5000';
+  if (API_URL.startsWith('http')) {
+    return API_URL.replace(/\/api\/?$/, '').replace(/\/+$/, '');
   }
-  return apiUrl.replace(/\/api\/?$/, '').replace(/\/+$/, '');
+  return typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5000';
 };
 
 interface AppNotification {
